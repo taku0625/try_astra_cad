@@ -1,0 +1,17 @@
+{
+  "model_input_id": "8d340346b8",
+  "variant": "integrated",
+  "printed_part_count": 1,
+  "lidar_mount_rotation_z_deg": 90.0,
+  "lidar_mount_rotation_y_deg": -30.0,
+  "files": {
+    "stl": {
+      "name": "fixture_mid360_z90_y-30_8d340346b8.stl",
+      "sha256": "da154bfc87a931e3dc1541dba12950ccdc0c7eb1ba9d9020511c6ed7e175d5c7"
+    },
+    "step": {
+      "name": "fixture_mid360_z90_y-30_8d340346b8.step",
+      "sha256": "28688fff1744f00f900617cbeba496d2b67d525269a329c219c8d0d888e9e119"
+    }
+  }
+}

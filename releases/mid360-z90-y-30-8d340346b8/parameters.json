@@ -1,0 +1,172 @@
+{
+  "units": "mm",
+  "status": "PROVISIONAL carbon-pipe mount; confirm collar drawing and pipe dimensions before fabrication",
+  "plate": {
+    "length_x": 145.0,
+    "width_y": 100.0,
+    "thickness": 8.0,
+    "center_x": -41.5,
+    "corner_radius": 8.0,
+    "host_holes_xy": [
+      [
+        -43,
+        -42
+      ],
+      [
+        23,
+        -42
+      ],
+      [
+        -43,
+        42
+      ],
+      [
+        23,
+        42
+      ]
+    ],
+    "host_hole_diameter": 5.7
+  },
+  "camera": {
+    "reference_file": "reference/c2_176.step",
+    "forward_offset": 22.0,
+    "roll_about_forward_deg": 180.0,
+    "seating_plane_z_source": 22.5,
+    "rear_connector_z_source": 15.0,
+    "orientation_basis": "The fixture accepts 0 or 180 degrees about +X. The default assembly pose has the connector down.",
+    "lens_barrel_rear_x_source": 12.9,
+    "horizontal_fov_assumed_deg": 176.0,
+    "entrance_pupil_verified": false,
+    "rear_face_y_source": -16.4,
+    "rear_mount_pitch": 25.0,
+    "rear_hole_entry_diameter_model": 2.57,
+    "rear_hole_axis_first_obstruction_mm": 7.0,
+    "screw_diameter": 1.6,
+    "screw_spec_source": "User confirms M1.6, approximately 8 mm long excluding head",
+    "assumed_screw_head_diameter": 3.0,
+    "screw_length_under_head": 8.0,
+    "minimum_rear_margin": 3.0
+  },
+  "lidar": {
+    "reference_file": "reference/mid360.step",
+    "bottom_y_source": -25.9171,
+    "hole_pitch_x": 48.0,
+    "hole_pitch_y": 36.0,
+    "clearance_diameter": 3.6,
+    "counterbore_diameter": 6.8,
+    "counterbore_depth": 3.5,
+    "mount_rotation_z_deg": 90.0,
+    "rotation_basis": "Apply existing +90 deg assembly Z yaw first, then -30 deg assembly Y pitch; translate mount center to (0,0,-20) mm",
+    "mount_rotation_y_deg": -30.0,
+    "mount_center_z": -20.0,
+    "wedge_length_x": 58.0,
+    "wedge_width_y": 66.0,
+    "screw_seat_thickness": 4.5,
+    "screw_length_under_head": 8.0
+  },
+  "printing": {
+    "process": "FDM",
+    "material": "PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 5,
+    "top_bottom_layers": 6,
+    "infill_percent": 40,
+    "infill_pattern": "gyroid",
+    "orientation": "One integrated part; sloping LiDAR mount extends below Z=0. Select a side-face orientation and supports in the slicer; do not place the old Z=0 base face on the bed.",
+    "supports": "Supports required according to slicer orientation; inspect sloped mount, deep angled screw-access channels and camera cable roof.",
+    "brim_mm": 5
+  },
+  "unresolved": [
+    "Exact entrance pupil and vertical/diagonal FOV; confirm actual full-frame image",
+    "PLA heating/creep, load and vibration under operating conditions",
+    "Camera M1.6 confirmed by user; manufacturer insertion limit and actual screw head dimensions still unverified",
+    "MID-360 thread, insertion limit and inverted operation",
+    "Mating cable plug dimensions/bends and host support",
+    "Pipe OD assumed 25 mm; confirm actual OD and wall thickness",
+    "SCS2512CN2 collar dimensions, axial mounting holes, fastener size/depth and clamping torque unverified; reference envelope is not manufacturer CAD",
+    "Rear cantilever strength and single-collar resistance to rotation/slip unverified"
+  ],
+  "rear_bracket": {
+    "thickness": 4.0,
+    "width": 55.0,
+    "height_above_base": 54.0,
+    "camera_clearance_diameter": 1.8,
+    "cable_diameter": 16.0,
+    "cable_upward_extension": 30.0,
+    "brace_width": 5.0,
+    "brace_depth": 16.0,
+    "brace_height": 26.0,
+    "reference_url": "https://www.switch-science.com/products/8509",
+    "reference_access": "HTTP proxy denied; geometry taken from user STEP and user description"
+  },
+  "pipe_mount": {
+    "status": "PROVISIONAL: SCS2512CN2 mounting dimensions and pipe OD are unverified",
+    "product": "SCS2512CN2",
+    "quantity": 1,
+    "pipe_od": 25.0,
+    "pipe_id_reference": 21.0,
+    "pipe_top_z": 0.0,
+    "pipe_length_reference": 120.0,
+    "center_x": -85.0,
+    "center_y": 0.0,
+    "slot_pitch_min": 34.0,
+    "slot_pitch_max": 40.0,
+    "slot_width": 5.5,
+    "collar_od_reference": 45.0,
+    "collar_height_reference": 12.0,
+    "reference_url": "https://jp.misumi-ec.com/vona2/detail/221004989375/?HissuCode=SCS2512CN2",
+    "construction": "Integrated in the continuous 8 mm base; flat underside Z=0"
+  },
+  "assembly_joint": {
+    "holes_xy": [
+      [
+        -20,
+        -44.5
+      ],
+      [
+        10,
+        -44.5
+      ],
+      [
+        -20,
+        44.5
+      ],
+      [
+        10,
+        44.5
+      ]
+    ],
+    "clearance_diameter": 4.5,
+    "wing_x_min": -29.0,
+    "wing_x_max": 19.0,
+    "wing_inner_y": 28.0,
+    "wing_outer_y": 50.0,
+    "flange_thickness": 10.0,
+    "screw_diameter": 4.0,
+    "screw_length_under_head": 20.0,
+    "head_diameter": 7.0,
+    "head_height": 4.0,
+    "washer_od": 9.0,
+    "washer_id": 4.3,
+    "washer_thickness": 0.8,
+    "nut_across_flats": 7.0,
+    "nut_height": 3.2,
+    "nut_pocket_across_flats": 7.4,
+    "nut_pocket_depth": 3.5,
+    "hardware_basis": "M4x20 socket cap screws, 9x4.3x0.8 washers and standard M4 hex nuts AF7 H3.2; confirm actual hardware; pocket clearance is a starting value for PLA"
+  },
+  "assembly_printing": {
+    "process": "FDM",
+    "material": "PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 5,
+    "top_bottom_layers": 6,
+    "infill_percent": 40,
+    "infill_pattern": "gyroid",
+    "orientation": "base.stl: underside on bed. lidar_adapter.stl: pre-rotated 180 degrees about X so its Z=0 base-contact face is on the bed. Both STLs have minimum Z=0.",
+    "supports": "Inspect angled M3 channels, downward-facing hex pockets and camera cable opening in slicer; remove supports before assembly. No slicer/G-code validation performed.",
+    "brim_mm": 5
+  }
+}

@@ -4,6 +4,8 @@
 
 **[印刷用STL](output/fixture.stl)** ／ **[治具STEP](output/fixture.step)** ／ **[編集用FreeCAD](output/fixture.FCStd)** ／ [組立STEP](output/assembly.step) ／ [図面PDF](output/review_drawing.pdf) ／ [検証結果](output/validation.json) ／ [一括ZIP](fixture_cad.zip)
 
+モデルID `8d340346b8` の [−30° 一体型の配布フォルダー](https://github.com/taku0625/try_astra_cad/tree/main/releases/mid360-z90-y-30-8d340346b8) に、同じビルドで生成した CAD データ、図面、部品表、検証結果をまとめています。
+
 MID-360はZ軸回りに+90°回転したうえで、**組立座標のY軸回りに−30°**傾けます。+Xはカメラ前方、+Zは上です。LiDARの走査軸は真下から前方へ30°傾き、方向は **(+0.5, 0, −0.866025)**、ケーブル口は−Y側です。拡張した背面ケーブル開口により、カメラはコネクタを上側・下側のどちらにしても同じ4本のねじで固定できます。
 
 ![組立と取付部](output/assembly_preview.png)
