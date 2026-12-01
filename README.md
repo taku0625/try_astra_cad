@@ -1,28 +1,10 @@
 # C2 / MID-360 治具 — 一体型と分割アセンブリ版
 
-## 一体型PLA治具 — LiDAR傾斜0°・カメラ上下両対応
+## 最新の一体型PLA治具 — LiDAR Y軸 −30°・カメラ上下両対応
 
-傾斜を付ける直前の `71f4adf` の一体型です。MID-360は平らな台座下面（Z=0 mm）に直付けし、走査軸は真下、ケーブル口は−Yを向きます。Z軸回りの取付角は+90°です。印刷するのは145 × 100 × 62 mmの治具1個で、台座下面をベッドに置きます。
+**[印刷用STL](output/fixture.stl)** ／ **[治具STEP](output/fixture.step)** ／ **[編集用FreeCAD](output/fixture.FCStd)** ／ [組立STEP](output/assembly.step) ／ [図面PDF](output/review_drawing.pdf) ／ [検証結果](output/validation.json) ／ [一括ZIP](fixture_cad.zip)
 
-背面板のケーブル穴を幅16 mm、高さ49.31 mm（Z=7.5〜56.81 mm）に広げました。カメラはコネクタを上側・下側のどちらにしても、同じ4本の背面ねじで固定できます。実プラグの適合は実機での確認が必要です。
-
-[印刷用STL](output/integrated_flat/fixture_mid360_z90_y0.stl) ／ [治具STEP](output/integrated_flat/fixture_mid360_z90_y0.step) ／ [編集用FreeCAD](output/integrated_flat/fixture_mid360_z90_y0.FCStd) ／ [組立STEP](output/integrated_flat/assembly.step) ／ [検証結果](output/integrated_flat/validation.json)
-
-編集元はこの版のFreeCADファイルです。元の寸法表 `Parameters` の `CableUp` を6 mmから30 mmに変更しています。リポジトリ直下で `python cad/build.py --variant flat` を実行すると、このファイルから印刷用データを再出力し、元のSTEPとの形状差、両姿勢の組付け、ねじ座面、ケーブル経路を確認します。
-
-## 分割アセンブリ版 — LiDAR傾斜−30°
-
-**分割アセンブリ版を追加しました。** 共通台座と30°LiDARアダプターを別々に印刷し、M4ボルト4本で組み立てます。LiDARを先にアダプターへ取り付けてから台座へ固定します。
-
-[取付手順・分解図](ASSEMBLY.md) ／ [台座STL](output/split_assembly/base.stl) ／ [アダプターSTL](output/split_assembly/lidar_adapter.stl) ／ [組立FreeCAD](output/split_assembly/assembly.FCStd) ／ [組立STEP](output/split_assembly/assembly.step) ／ [アセンブリ版ZIP](fixture_assembly_cad.zip)
-
-分割版は `python cad/build.py --variant split` で生成します。出力は `output/split_assembly/`。**以下は既存の一体型の説明**で、生成物も残しています。分割版の印刷・金具・組立手順は [ASSEMBLY.md](ASSEMBLY.md) を使ってください。
-
-## 一体型PLA治具 — LiDAR Y軸 −30°取付
-
-一体型：**[STL](output/fixture.stl)** ／ **[STEP](output/fixture.step)** ／ **[FreeCAD](output/fixture.FCStd)** ／ **[図面PDF](output/review_drawing.pdf)** ／ **[一括ZIP](fixture_cad.zip)**。
-
-既存のMID-360のZ軸回り+90°回転を維持したうえで、**組立座標のY軸回りに−30°**傾けました。+Xはカメラ前方、+Zは上です。LiDARの向きは下向きから前方へ30°傾き、走査軸方向は **(+0.5, 0, −0.866025)**、ケーブルは−Y側です。カメラの姿勢・位置、パイプ中心は維持しています。
+MID-360はZ軸回りに+90°回転したうえで、**組立座標のY軸回りに−30°**傾けます。+Xはカメラ前方、+Zは上です。LiDARの走査軸は真下から前方へ30°傾き、方向は **(+0.5, 0, −0.866025)**、ケーブル口は−Y側です。拡張した背面ケーブル開口により、カメラはコネクタを上側・下側のどちらにしても同じ4本のねじで固定できます。
 
 ![組立と取付部](output/assembly_preview.png)
 
@@ -81,6 +63,8 @@
 
 ## 検証と制約
 
+0°一体型の台座・背面板・補強と LiDAR 以外の穴加工に、傾斜取付部と斜め穴を組み合わせた形状を作り、−30°版の FreeCAD・STEP と比較しました。両方とも差分形状の体積は 0 mm³ でした。
+
 生成スクリプトは次を検証します。
 
 - 単一の有効ソリッド、STLの閉メッシュ・連結成分1個、STEP再読込と体積一致。
@@ -103,9 +87,25 @@ FreeCAD 1.0以降で `output/fixture.FCStd` を開きます。寸法表 `Paramet
 ```bash
 cd /workspace/try_astra_cad
 python -m pip install -r requirements.txt
-FREECAD_PYTHON=/usr/bin/python3 python cad/build.py
+FREECAD_PYTHON=/usr/bin/python3 python cad/build.py --variant integrated
 ```
 
 FreeCADモジュールはシステムPython、Matplotlib 3.10.8は `python` 側で使用します。CadQueryは使いません。図面のみ更新する場合は `python cad/build.py --render-only`（直前のモデルと一致するキャッシュが必要）。生成は `output/` と `fixture_cad.zip` を更新します。環境検証だけなら作業用コピーで実行してください。既存の隔離済みチェックアウトを使い、追加のGit worktreeは不要です。
 
-`output/latest_print_files.json` に最新版の角度・識別名・SHA256を記録します。`fixture_mid360_z90_5806d96177.*`、`print_7ccf8bb/`、`fixture_integrated_7ccf8bb.zip` は傾斜変更前の保存版で、今回の印刷には使いません。
+`output/latest_print_files.json` に最新版の角度・識別名・SHA256を記録します。`fixture_mid360_z90_5806d96177.*`、`print_7ccf8bb/`、`fixture_integrated_7ccf8bb.zip` は傾斜変更前の保存版です。
+
+## 一体型PLA治具 — LiDAR傾斜0°・カメラ上下両対応
+
+傾斜を付ける直前の `71f4adf` の一体型に、拡張した背面ケーブル開口を反映した版です。MID-360は平らな台座下面（Z=0 mm）に直付けし、走査軸は真下、ケーブル口は−Yを向きます。Z軸回りの取付角は+90°です。印刷するのは145 × 100 × 62 mmの治具1個で、台座下面をベッドに置きます。
+
+[印刷用STL](output/integrated_flat/fixture_mid360_z90_y0.stl) ／ [治具STEP](output/integrated_flat/fixture_mid360_z90_y0.step) ／ [編集用FreeCAD](output/integrated_flat/fixture_mid360_z90_y0.FCStd) ／ [組立STEP](output/integrated_flat/assembly.step) ／ [検証結果](output/integrated_flat/validation.json)
+
+編集元はこの版のFreeCADファイルです。寸法表 `Parameters` の `CableUp` は30 mmです。リポジトリ直下で `python cad/build.py --variant flat` を実行すると、このファイルから印刷用データを再出力し、元のSTEPとの形状差、両姿勢の組付け、ねじ座面、ケーブル経路を確認します。
+
+## 分割アセンブリ版 — LiDAR傾斜−30°
+
+共通台座と30°LiDARアダプターを別々に印刷し、M4ボルト4本で組み立てます。LiDARを先にアダプターへ取り付けてから台座へ固定します。
+
+[取付手順・分解図](ASSEMBLY.md) ／ [台座STL](output/split_assembly/base.stl) ／ [アダプターSTL](output/split_assembly/lidar_adapter.stl) ／ [組立FreeCAD](output/split_assembly/assembly.FCStd) ／ [組立STEP](output/split_assembly/assembly.step) ／ [アセンブリ版ZIP](fixture_assembly_cad.zip)
+
+分割版は `python cad/build.py --variant split` で生成します。出力は `output/split_assembly/` です。
